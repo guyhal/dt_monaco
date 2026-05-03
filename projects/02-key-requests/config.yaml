@@ -1,0 +1,40 @@
+﻿configs:
+- id: checkout-service-key-requests-test
+  type:
+    settings:
+      schema: builtin:settings.subscriptions.service
+      scope:
+        type: environment
+        name: CHECKOUT_SERVICE_ID_TEST
+  config:
+    template: template.json
+    parameters:
+      keyRequestNames:
+        type: list
+        values:
+        - '/testruleeeessssddd'
+    skip: false
+  environmentOverrides:
+  - environment: prod-managed
+    override:
+      skip: true
+
+- id: checkout-service-key-requests-prod
+  type:
+    settings:
+      schema: builtin:settings.subscriptions.service
+      scope:
+        type: environment
+        name: CHECKOUT_SERVICE_ID_PROD
+  config:
+    template: template.json
+    parameters:
+      keyRequestNames:
+        type: list
+        values:
+        - '/testruleeeessssddd'
+    skip: true
+  environmentOverrides:
+  - environment: prod-managed
+    override:
+      skip: false

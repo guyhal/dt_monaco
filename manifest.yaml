@@ -1,0 +1,28 @@
+manifestVersion: 1.0
+
+projects:
+- name: 02-key-requests
+  path: projects/02-key-requests
+- name: 03-management-zones
+  path: projects/03-management-zones
+
+environmentGroups:
+- name: test
+  environments:
+  - name: test-managed
+    url:
+      type: environment
+      value: DT_TEST_ENV_URL
+    auth:
+      token:
+        name: DT_TEST_API_TOKEN
+
+- name: prod
+  environments:
+  - name: prod-managed
+    url:
+      type: environment
+      value: DT_PROD_ENV_URL
+    auth:
+      token:
+        name: DT_PROD_API_TOKEN

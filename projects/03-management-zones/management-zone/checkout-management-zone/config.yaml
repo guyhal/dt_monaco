@@ -1,0 +1,15 @@
+configs:
+- id: checkout-management-zone
+  type: management-zone
+  config:
+    name: Checkout
+    template: template.json
+    parameters:
+      description: "Checkout services and related entities"
+      serviceEntitySelector: "type(SERVICE),entityName.startsWith(\"Checkout\")"
+    skip: false
+  environmentOverrides:
+  - environment: prod-managed
+    override:
+      parameters:
+        serviceEntitySelector: "type(SERVICE),entityName.startsWith(\"Checkout\")"

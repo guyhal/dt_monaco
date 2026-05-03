@@ -1,0 +1,11 @@
+{
+  "name": "{{ .name }}",
+  "description": "{{ .description }}",
+  "rules": [
+    {
+      "enabled": true,
+      "type": "SELECTOR",
+      "entitySelector": "{{ .serviceEntitySelector }}"
+    }
+  ]
+}
